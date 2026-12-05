@@ -46,15 +46,15 @@ export function MoneyGoalForm({ onCreate, onBack }: { onCreate: (g: MoneyGoal) =
       </Card>
 
       {t > 0 && w > 0 && (
-        <Card className="mt-3 bg-emerald-50">
-          <p className="text-sm font-medium text-emerald-900">Your savings timeline</p>
-          <p className="mt-1 font-display text-4xl font-bold text-emerald-900">{formatWeeks(weeks)}</p>
-          <p className="text-sm text-emerald-900">
+        <Card className="mt-3 bg-[var(--tone-good-soft)]">
+          <p className="text-sm font-medium text-[var(--tone-good)]">Your savings timeline</p>
+          <p className="mt-1 font-display text-4xl font-bold text-[var(--tone-good)]">{formatWeeks(weeks)}</p>
+          <p className="text-sm text-[var(--tone-good)]">
             {formatMoney(Math.max(0, t - s))} to go at {formatMoney(w, w % 1 !== 0)}/week for your {goalPhrase(name) || "goal"}
             {finish && <>, around <strong>{formatDate(finish)}</strong></>}.
           </p>
           {deadline && finish && finish > deadline && (
-            <p className="mt-2 text-sm text-amber-900">
+            <p className="mt-2 text-sm text-[var(--tone-caution)]">
               To make {formatDate(deadline)}, save about <strong>{formatMoney(weeklyNeededForDeadline(t, s, deadline), true)}/week</strong>.
             </p>
           )}

@@ -15,7 +15,8 @@ export function BudgetPace({ transactions, transferIds, budget }: { transactions
   const now = new Date();
   const spent = monthSpending(transactions, transferIds, now);
   const pace = budgetPace(spent, budget, now);
-  const tone = pace.status === "over" ? "bg-amber-600" : pace.status === "ahead" ? "bg-amber-400" : "bg-brand-500";
+  // On track: the same blue as every other spending visual. Ahead of pace or over: the caution tone.
+  const tone = pace.status === "on-track" ? "bg-[var(--chart-spend)]" : "bg-[var(--tone-caution)]";
   const message =
     pace.status === "over" ? `${money(-pace.left)} over your monthly plan.`
     : pace.status === "ahead" ? `${money(pace.left)} left, and you're spending a little faster than the month is passing.`
@@ -81,7 +82,7 @@ export function SpendingOverview({ transactions, transferIds, selectedDay, onSel
                 className="group flex h-full min-w-0 flex-1 items-end rounded-sm"
               >
                 <span
-                  className={`block w-full rounded-t-sm transition-colors ${selectedDay === d.date ? "bg-amber-500" : "bg-brand-500 group-hover:bg-brand-600"} ${d.spent === 0 ? "opacity-30" : ""}`}
+                  className={`block w-full rounded-t-sm transition-opacity bg-[var(--chart-spend)] ${selectedDay === d.date ? "outline-2 outline-offset-1 outline-[var(--color-ink)]" : selectedDay ? "opacity-40 group-hover:opacity-80" : d.spent === 0 ? "opacity-30" : "opacity-85 group-hover:opacity-100"}`}
                   style={{ height: `${d.spent === 0 ? 2 : Math.max(6, (d.spent / (top.spent || 1)) * 100)}%` }}
                 />
               </button>
@@ -115,8 +116,8 @@ export function SpendingOverview({ transactions, transferIds, selectedDay, onSel
                   aria-pressed={selectedDay === cell.date}
                   aria-label={`${formatLongDate(cell.date)}: ${money(cell.spent)} spent`}
                   title={`${formatDate(cell.date)}: ${money(cell.spent)}`}
-                  className={`grid aspect-square min-h-9 place-items-center rounded-lg text-xs font-semibold text-stone-800 ring-1 ${selectedDay === cell.date ? "ring-2 ring-amber-500" : "ring-stone-200 hover:ring-stone-400"}`}
-                  style={{ background: percent ? `color-mix(in srgb, var(--aurora-teal, #14b8a6) ${percent}%, transparent)` : undefined }}
+                  className={`grid aspect-square min-h-9 place-items-center rounded-lg text-xs font-semibold text-stone-800 ring-1 ${selectedDay === cell.date ? "ring-2 ring-[var(--color-ink)]" : "ring-[var(--night-border)] hover:ring-[var(--night-muted)]"}`}
+                  style={{ background: percent ? `color-mix(in srgb, var(--chart-spend) ${percent}%, transparent)` : undefined }}
                 >
                   {cell.day}
                 </button>
@@ -187,7 +188,7 @@ export function TransactionDetail({ transaction: t, transfer, accountLabel, goal
             </div>
           ))}
         </dl>
-        {unusualLine && <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">{unusualLine}</p>}
+        {unusualLine && <p className="mt-4 rounded-xl bg-[var(--tone-caution-soft)] px-3 py-2 text-sm text-[var(--color-ink)] ring-1 ring-[var(--tone-caution-line)]">{unusualLine}</p>}
         {goalLine && <p className="mt-3 rounded-xl bg-stone-50 px-3 py-2 text-sm text-stone-700">{goalLine}</p>}
         <div className="wealth-modal-actions mt-5">
           <button type="button" className="wealth-secondary" onClick={onSeeMerchant}>More from {t.name.length > 18 ? "this merchant" : t.name}</button>

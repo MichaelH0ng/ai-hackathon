@@ -120,6 +120,8 @@ Improve next: export/delete local planning data; show which information is saved
 4. **More honest freshness labels.** Money distinguishes an actual last successful bank-activity update from the time NorthStar merely checked the server.
 5. **Recoverable disconnects.** Disconnect buttons are disabled during the request and show a readable error when the request fails.
 6. **API failure contract.** A dashboard-level Plaid failure now returns JSON with a retry-friendly message instead of an Express HTML error page.
+7. **First-run empty states.** With no accounts, Home shows a three-step setup instead of $0 figures, and Accounts, Activity, Plan, and Goals each explain what they need, with the same connect, enter-a-balance, and sample-account actions.
+8. **Color audit.** Status colors now come from theme-aware tokens (`--tone-*`) that meet contrast in light and dark mode, and spending uses one blue across every Activity visual.
 
 ## Shipping gates before real users
 

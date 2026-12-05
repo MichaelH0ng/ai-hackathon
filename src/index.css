@@ -1294,15 +1294,16 @@ html, body { overscroll-behavior-y: none; }
 .accounts-invest-flow .is-gain { color: var(--color-gain); }
 
 /* Activity charts. Two series colors checked for color-blind separation against each surface:
-   spending is blue, money in is teal. Gridlines are hairlines, one step off the surface. */
-.ns-chart {
+   spending is blue, money in is teal. Gridlines are hairlines, one step off the surface.
+   Defined app-wide so every spending visual (bars, calendar, pace) uses the same blue. */
+:root, .ns-chart {
   --chart-spend: #3e67b7;
   --chart-income: #138f83;
   --chart-muted: #8d99aa;
   --chart-grid: rgb(29 44 64 / 10%);
   --chart-surface: #ffffff;
 }
-:root[data-theme="dark"] .ns-chart {
+:root[data-theme="dark"], :root[data-theme="dark"] .ns-chart {
   --chart-spend: #4c86d9;
   --chart-income: #1a9d84;
   --chart-muted: #7f90aa;
@@ -1326,3 +1327,25 @@ html, body { overscroll-behavior-y: none; }
   .ns-chart-bar { transition: filter 120ms ease, opacity 120ms ease; }
 }
 .ns-chart-table tbody th { font-weight: 600; opacity: 1; }
+
+/* ---------- First-run Home (no accounts yet) ---------- */
+.first-run { display: grid; gap: 20px; }
+.first-run-card { padding: 24px; max-width: 760px; }
+.first-run-card h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-ink); }
+.first-run-lead { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--night-muted); max-width: 60ch; }
+.first-run-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; }
+.first-run-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid var(--night-border); }
+.first-run-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--night-border); color: var(--aurora-teal); }
+.first-run-step.is-done .first-run-icon { background: var(--ns-accent); border-color: var(--ns-accent); color: #fff; }
+:root[data-theme="dark"] .first-run-step.is-done .first-run-icon { color: #050b16; }
+.first-run-body { min-width: 0; }
+.first-run-body h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--color-ink); }
+.first-run-body p { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--night-muted); }
+.first-run-done { font-size: 12px; font-weight: 600; color: var(--ns-accent); }
+.first-run-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-top: 12px; }
+.first-run-actions .wealth-secondary { display: inline-flex; align-items: center; gap: 6px; }
+.first-run-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--aurora-teal); }
+.first-run-link:hover { text-decoration: underline; }
+.no-accounts { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 22px 24px; }
+.no-accounts h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-ink); }
+.wealth-plan-grid > .no-accounts { grid-column: 1 / -1; }

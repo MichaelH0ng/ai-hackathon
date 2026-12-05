@@ -72,7 +72,7 @@ export function SavingsPlanner({ goals, financials = {}, onUpdate, onOpen, onOpe
     <section aria-labelledby="planner-title" className="px-4 pb-12">
       <div className="savings-planner-panel relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] px-6 py-10 text-white shadow-[0_24px_60px_-24px_rgb(30_27_46/0.8)] sm:px-10">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-600/40 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-[#54e2c2]/15 blur-3xl" />
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[auto_1fr]">
           <div className="flex flex-col items-center">
@@ -111,7 +111,7 @@ export function SavingsPlanner({ goals, financials = {}, onUpdate, onOpen, onOpe
           </div>
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-teal-200">A sustainable pace</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-[#54e2c2]">A sustainable pace</p>
             <h2 id="planner-title" className="mt-1 text-3xl font-bold sm:text-4xl">What can you set aside each week?</h2>
 
             <p className="mt-3 text-lg text-white/80" aria-live="polite">
@@ -124,7 +124,7 @@ export function SavingsPlanner({ goals, financials = {}, onUpdate, onOpen, onOpe
                   At <strong className="text-white">{formatMoney(weekly)}/week</strong>, your {goal.name.toLowerCase()} is done around{" "}
                   <strong className="text-white">{newFinish ? formatDate(newFinish) : "—"}</strong>
                   {changed && shift != null && shift !== 0 && (
-                    <span className={shift > 0 ? "text-emerald-300" : "text-amber-300"}>
+                    <span className={shift > 0 ? "text-[#54e2c2]" : "text-[#ffb47a]"}>
                       {" "}({Math.abs(shift)} day{Math.abs(shift) === 1 ? "" : "s"} {shift > 0 ? "sooner" : "later"})
                     </span>
                   )}
@@ -133,16 +133,16 @@ export function SavingsPlanner({ goals, financials = {}, onUpdate, onOpen, onOpe
               )}
             </p>
             {capacity.status === "missing-income" ? (
-              <p className="mt-2 max-w-2xl text-sm text-amber-200">NorthStar found no recurring income and your monthly plan has no income entered. Connect the account where pay lands or add your monthly after-tax income before setting a savings target.</p>
+              <p className="mt-2 max-w-2xl text-sm text-[#ffb47a]">NorthStar found no recurring income and your monthly plan has no income entered. Connect the account where pay lands or add your monthly after-tax income before setting a savings target.</p>
             ) : capacity.status === "no-room" ? (
-              <p className="mt-2 max-w-2xl text-sm text-amber-200">{capacity.incomeSource === "detected" ? "Your recurring deposits" : "Your monthly plan"} estimate {formatMoney(capacity.monthlyIncome)}/month. After {formatMoney(capacity.monthlySpending)} for spending, {formatMoney(capacity.monthlyOtherGoals)} for other goals, and a {formatMoney(capacity.monthlyBuffer)} buffer, there is no weekly room to assign yet.</p>
+              <p className="mt-2 max-w-2xl text-sm text-[#ffb47a]">{capacity.incomeSource === "detected" ? "Your recurring deposits" : "Your monthly plan"} estimate {formatMoney(capacity.monthlyIncome)}/month. After {formatMoney(capacity.monthlySpending)} for spending, {formatMoney(capacity.monthlyOtherGoals)} for other goals, and a {formatMoney(capacity.monthlyBuffer)} buffer, there is no weekly room to assign yet.</p>
             ) : (
-              <p className="mt-2 max-w-2xl text-sm text-teal-100">Based on {capacity.incomeSource === "detected" ? "recurring deposits" : "your monthly plan"}, NorthStar sees {formatMoney(capacity.monthlyIncome)}/month coming in. After spending, other goals, and a {formatMoney(capacity.monthlyBuffer)} buffer, this goal can use up to <strong>{formatMoney(max)}/week</strong>.</p>
+              <p className="mt-2 max-w-2xl text-sm text-[#c0cde0]">Based on {capacity.incomeSource === "detected" ? "recurring deposits" : "your monthly plan"}, NorthStar sees {formatMoney(capacity.monthlyIncome)}/month coming in. After spending, other goals, and a {formatMoney(capacity.monthlyBuffer)} buffer, this goal can use up to <strong>{formatMoney(max)}/week</strong>.</p>
             )}
             {blocked && onOpenPlan && <button type="button" onClick={onOpenPlan} className="mt-3 inline-flex min-h-10 items-center gap-1 rounded-full bg-white/10 px-4 text-sm font-bold text-white transition-colors duration-200 hover:bg-white/15">Review monthly plan <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>}
-            {savedPlanIsTooHigh && <p className="mt-2 max-w-2xl rounded-xl border border-amber-200/25 bg-amber-200/10 px-3 py-2 text-sm text-amber-100">Your saved plan is {formatMoney(goal.weekly)}/week. That is above this practical range, so we started you at {formatMoney(weekly)}/week instead. Nothing changes until you save.</p>}
+            {savedPlanIsTooHigh && <p className="mt-2 max-w-2xl rounded-xl border border-[#ffb47a]/30 bg-[#ffb47a]/10 px-3 py-2 text-sm text-[#edf6ff]">Your saved plan is {formatMoney(goal.weekly)}/week. That is above this practical range, so we started you at {formatMoney(weekly)}/week instead. Nothing changes until you save.</p>}
             {goal.deadline && (blocked || onTime != null) && (
-              <p className={`mt-1 text-sm font-semibold ${onTime && !blocked ? "text-emerald-300" : "text-amber-300"}`}>
+              <p className={`mt-1 text-sm font-semibold ${onTime && !blocked ? "text-[#54e2c2]" : "text-[#ffb47a]"}`}>
                 {onTime && !blocked ? `On time for ${formatDate(goal.deadline)}.` : `This date would require ${formatMoney(need ?? 0)}/week — a requirement, not a recommendation.`}
               </p>
             )}

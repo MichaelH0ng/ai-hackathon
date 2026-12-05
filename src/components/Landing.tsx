@@ -59,7 +59,7 @@ export function Landing({
 
       <section aria-label="More in NorthStar" className="px-4 pb-14">
         <div className="mx-auto max-w-6xl">
-          <MoreCard icon={<PiggyBank className="h-5 w-5" />} tint="bg-emerald-100 text-emerald-700" title="Save for something" line="Set a goal and a weekly amount. Your finish date moves with every choice." cta={moneyGoals.length ? "Add another goal" : "Start a savings goal"} onClick={onNewGoal} />
+          <MoreCard icon={<PiggyBank className="h-5 w-5" />} tint="bg-[var(--tone-good-soft)] text-[var(--tone-good)]" title="Save for something" line="Set a goal and a weekly amount. Your finish date moves with every choice." cta={moneyGoals.length ? "Add another goal" : "Start a savings goal"} onClick={onNewGoal} />
         </div>
       </section>
 
@@ -362,7 +362,7 @@ function Welcome({
   return (
     <section className="relative overflow-hidden px-4 pb-12 pt-10 sm:pt-14">
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-200/60 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-32 h-72 w-72 rounded-full bg-emerald-200/50 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-32 h-72 w-72 rounded-full bg-[#54e2c2]/25 blur-3xl" />
       <div className="relative mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
         <div className="rise">
           <h1 className="text-5xl font-bold leading-[1.05] text-ink sm:text-6xl">
@@ -371,7 +371,7 @@ function Welcome({
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-600">
             Connect your accounts or enter balances yourself. NorthStar helps you check a purchase against your cash, upcoming bills, and savings goals.
           </p>
-          {bank.error && <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{bank.error}</p>}
+          {bank.error && <p className="mt-4 rounded-2xl bg-[var(--tone-caution-soft)] px-4 py-3 text-sm text-[var(--tone-caution)]">{bank.error}</p>}
           <div className="mt-6 max-w-md">
             <PriceAddon onCheck={onCheck} />
           </div>

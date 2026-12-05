@@ -9,9 +9,9 @@ export interface TimelineRow {
 
 const TONE = {
   neutral: "bg-stone-400",
-  good: "bg-emerald-600",
-  warn: "bg-amber-500",
-  bad: "bg-red-500",
+  good: "bg-[var(--tone-good)]",
+  warn: "bg-[var(--tone-caution)]",
+  bad: "bg-[var(--tone-danger)]",
 };
 
 /** Visual timeline: one bar per scenario from today to its finish date, with an optional deadline line. */

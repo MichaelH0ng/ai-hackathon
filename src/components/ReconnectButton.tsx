@@ -55,7 +55,7 @@ export function ReconnectButton({ itemId, institution, addDebts = false, addInve
       <Button variant="secondary" disabled={busy || !!token} onClick={() => void start()}>
         {busy || token ? "Opening…" : label}
       </Button>
-      {error && <span className="mt-1 text-xs text-red-700" role="alert">{error}</span>}
+      {error && <span className="mt-1 text-xs text-[var(--tone-danger)]" role="alert">{error}</span>}
     </span>
   );
 }

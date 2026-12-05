@@ -167,8 +167,8 @@ export function PriceCheck({
                 )}
               </div>
               {item.alternative && item.alternative.price < item.price && (
-                <div className="flex items-center gap-3 rounded-2xl bg-emerald-50 p-3">
-                  <Lightbulb className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                <div className="flex items-center gap-3 rounded-2xl bg-[var(--tone-good-soft)] p-3">
+                  <Lightbulb className="h-5 w-5 shrink-0 text-[var(--tone-good)]" aria-hidden="true" />
                   <p className="text-sm text-stone-700">
                     Cheaper idea: <strong>{item.alternative.description}</strong>, about {money(item.alternative.price)}.
                   </p>
@@ -176,10 +176,10 @@ export function PriceCheck({
               )}
             </div>
             {bank && !forecast && (
-              <div className="mt-2 flex items-center gap-3 rounded-2xl bg-sky-50 p-3">
-                <Wallet className="h-5 w-5 shrink-0 text-sky-600" aria-hidden="true" />
+              <div className="mt-2 flex items-center gap-3 rounded-2xl bg-[var(--tone-info-soft)] p-3">
+                <Wallet className="h-5 w-5 shrink-0 text-[var(--tone-info)]" aria-hidden="true" />
                 <p className="text-sm text-stone-700">
-                  Your cash: <strong>{formatMoney(bank.cash)}</strong> → <strong className={bank.cash - item.price < 0 ? "text-red-700" : ""}>{formatMoney(bank.cash - item.price)}</strong> after this
+                  Your cash: <strong>{formatMoney(bank.cash)}</strong> → <strong className={bank.cash - item.price < 0 ? "text-[var(--tone-danger)]" : ""}>{formatMoney(bank.cash - item.price)}</strong> after this
                   {bank.cash - item.price < 0 ? ". That's more than you have in checking and savings." : "."}
                 </p>
               </div>
@@ -216,7 +216,7 @@ export function PriceCheck({
 
           {covered ? null : moneyGoals.length === 0 ? (
             <Card className="text-center">
-              <PiggyBank className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
+              <PiggyBank className="mx-auto h-10 w-10 text-[var(--tone-good)]" aria-hidden="true" />
               <h3 className="mt-2 text-xl font-bold text-ink">See how this moves a goal</h3>
               <p className="mx-auto mt-1 max-w-sm text-sm text-stone-600">Add something you're saving for, and NorthStar will show how many days this purchase pushes it back.</p>
               <Button className="mt-4" onClick={onNewGoal}>Start a savings goal</Button>
@@ -255,10 +255,10 @@ export function PriceCheck({
                             {(() => {
                               const from = projectedDate(w.originalWeeks);
                               const to = projectedDate(w.newWeeks);
-                              return from && to && w.delayDays > 0 && <span className="block text-sm text-stone-600">{formatDate(from)} → {formatDate(to)}{g.deadline && to > g.deadline && from <= g.deadline && <strong className="text-amber-700"> · past your {formatDate(g.deadline)} target</strong>}</span>;
+                              return from && to && w.delayDays > 0 && <span className="block text-sm text-stone-600">{formatDate(from)} → {formatDate(to)}{g.deadline && to > g.deadline && from <= g.deadline && <strong className="text-[var(--tone-caution)]"> · past your {formatDate(g.deadline)} target</strong>}</span>;
                             })()}
                           </span>
-                          <span className={`shrink-0 text-right font-display text-lg font-bold ${!isFinite(w.delayDays) ? "text-stone-600" : w.delayDays > 0 ? "text-amber-700" : "text-emerald-700"}`}>
+                          <span className={`shrink-0 text-right font-display text-lg font-bold ${!isFinite(w.delayDays) ? "text-stone-600" : w.delayDays > 0 ? "text-[var(--tone-caution)]" : "text-[var(--tone-good)]"}`}>
                             {isFinite(w.delayDays) ? (w.delayDays > 0 ? `+${formatDelay(w.delayDays)}` : "no delay") : "Set a weekly amount"}
                           </span>
                         </button>

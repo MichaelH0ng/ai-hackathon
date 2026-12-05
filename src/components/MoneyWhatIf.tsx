@@ -69,16 +69,16 @@ export function MoneyWhatIf({
       {p > 0 && (
         <>
           <div className={`mt-3 grid gap-2 ${hasAlt ? "grid-cols-2" : ""}`}>
-            <div className="rounded-2xl bg-amber-50 p-3">
-              <p className="truncate text-xs font-semibold text-amber-900">Buy {name}</p>
-              <p className="font-display text-2xl font-bold text-amber-800">{days(buy.delayDays)}</p>
-              {buyDate && buy.delayDays > 0.05 && <p className="text-xs text-amber-900">done ~{formatDate(buyDate)}</p>}
+            <div className="rounded-2xl bg-[var(--tone-caution-soft)] p-3">
+              <p className="truncate text-xs font-semibold text-[var(--tone-caution)]">Buy {name}</p>
+              <p className="font-display text-2xl font-bold text-[var(--tone-caution)]">{days(buy.delayDays)}</p>
+              {buyDate && buy.delayDays > 0.05 && <p className="text-xs text-[var(--tone-caution)]">done ~{formatDate(buyDate)}</p>}
             </div>
             {hasAlt && (
-              <div className="rounded-2xl bg-emerald-50 p-3">
-                <p className="truncate text-xs font-semibold text-emerald-900">{altName}</p>
-                <p className="font-display text-2xl font-bold text-emerald-800">{days(alt.delayDays)}</p>
-                <p className="text-xs text-emerald-900">{money(a!)}</p>
+              <div className="rounded-2xl bg-[var(--tone-good-soft)] p-3">
+                <p className="truncate text-xs font-semibold text-[var(--tone-good)]">{altName}</p>
+                <p className="font-display text-2xl font-bold text-[var(--tone-good)]">{days(alt.delayDays)}</p>
+                <p className="text-xs text-[var(--tone-good)]">{money(a!)}</p>
               </div>
             )}
           </div>

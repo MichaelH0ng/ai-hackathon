@@ -254,12 +254,12 @@ export function MoneyDashboard({
             <h2 className="text-lg font-bold text-ink">Cash flow</h2>
             <Segmented label="Cash flow period" options={[{ value: "week", label: "This week" }, { value: "month", label: "This month" }]} value={flow} onChange={setFlow} />
           </div>
-          <p className={`mt-3 font-display text-3xl font-bold ${net >= 0 ? "text-emerald-700" : "text-amber-700"}`}>
+          <p className={`mt-3 font-display text-3xl font-bold ${net >= 0 ? "text-[var(--tone-good)]" : "text-[var(--tone-caution)]"}`}>
             {net >= 0 ? "+" : "−"}{money(Math.abs(net))} <span className="font-sans text-sm font-semibold text-stone-500">net this {flow}</span>
           </p>
           <div className="mt-3 space-y-2 text-sm">
-            <FlowRow icon={<ArrowDownLeft className="h-4 w-4 text-emerald-600" />} label="Money in" value={money(f.current.in)} prev={money(f.previous.in)} period={flow} />
-            <FlowRow icon={<ArrowUpRight className="h-4 w-4 text-amber-600" />} label="Money out" value={money(f.current.out)} prev={money(f.previous.out)} period={flow} />
+            <FlowRow icon={<ArrowDownLeft className="h-4 w-4 text-[var(--tone-good)]" />} label="Money in" value={money(f.current.in)} prev={money(f.previous.in)} period={flow} />
+            <FlowRow icon={<ArrowUpRight className="h-4 w-4 text-[var(--tone-caution)]" />} label="Money out" value={money(f.current.out)} prev={money(f.previous.out)} period={flow} />
           </div>
           <p className="mt-3 text-xs text-stone-500">Posted activity only. Transfers between your own accounts aren't counted.</p>
         </Card>
@@ -314,13 +314,13 @@ export function MoneyDashboard({
       {/* Charges that changed or look bigger than usual. Only shown when there is something to look at. */}
       {(priceUps.length > 0 || unusual.length > 0) && (
         <Card>
-          <h2 className="flex items-center gap-2 text-lg font-bold text-ink"><AlertTriangle className="h-5 w-5 text-amber-600" aria-hidden="true" /> Worth a look</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-ink"><AlertTriangle className="h-5 w-5 text-[var(--tone-caution)]" aria-hidden="true" /> Worth a look</h2>
           <ul className="mt-2 divide-y divide-stone-100">
             {priceUps.slice(0, 3).map((p) => (
               <li key={`price-${p.name}`}>
                 <button type="button" onClick={() => seeMerchant(p.name)} className="flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left text-sm hover:bg-stone-50">
                   <span className="min-w-0"><span className="block truncate font-semibold text-stone-800">{p.name} went up</span><span className="text-xs text-stone-500">{money(p.from)} to {money(p.to)} on {formatDate(p.date)}</span></span>
-                  <strong className="shrink-0 tabular-nums text-amber-700">+{money(p.to - p.from)}</strong>
+                  <strong className="shrink-0 tabular-nums text-[var(--tone-caution)]">+{money(p.to - p.from)}</strong>
                 </button>
               </li>
             ))}
@@ -361,7 +361,7 @@ export function MoneyDashboard({
                     const text = changeText(changeByKey.get(c.key) ?? { pct: null });
                     if (!text) return null;
                     const pct = changeByKey.get(c.key)?.pct ?? 0;
-                    return <span className={`mt-1 block text-xs ${text.startsWith("up") ? "text-amber-700" : pct < 0 ? "text-emerald-700" : "text-stone-500"}`}>{text} vs. the 30 days before</span>;
+                    return <span className={`mt-1 block text-xs ${text.startsWith("up") ? "text-[var(--tone-caution)]" : pct < 0 ? "text-[var(--tone-good)]" : "text-stone-500"}`}>{text} vs. the 30 days before</span>;
                   })()}
                 </button>
               </li>
@@ -390,13 +390,13 @@ export function MoneyDashboard({
           <label className="relative block">
             <span className="sr-only">Search transactions</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" aria-hidden="true" />
-            <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setShown(PAGE); }} placeholder="Search by name, like Trader Joe's" className="min-h-11 w-full rounded-xl bg-stone-50 pl-9 pr-3 text-sm text-stone-800 ring-1 ring-stone-300" />
+            <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setShown(PAGE); }} placeholder="Search by name, like Trader Joe's" className="min-h-11 w-full rounded-xl bg-stone-50 pl-9 pr-3 text-sm text-stone-800 ring-1 ring-[var(--night-border)]" />
           </label>
           <Segmented label="Show" size="md" className="w-full sm:w-auto" options={[{ value: "all", label: "All" }, { value: "out", label: "Money out" }, { value: "in", label: "Money in" }]} value={direction} onChange={(next) => { setDirection(next); setShown(PAGE); }} />
           {data.accounts.length > 1 && (
             <label className="block">
               <span className="sr-only">Account</span>
-              <select value={accountFilter} onChange={(e) => { setAccountFilter(e.target.value); setShown(PAGE); }} className="min-h-11 w-full rounded-xl bg-stone-50 px-3 text-sm font-medium text-stone-800 ring-1 ring-stone-300">
+              <select value={accountFilter} onChange={(e) => { setAccountFilter(e.target.value); setShown(PAGE); }} className="min-h-11 w-full rounded-xl bg-stone-50 px-3 text-sm font-medium text-stone-800 ring-1 ring-[var(--night-border)]">
                 <option value="">All accounts</option>
                 {data.accounts.map((a) => <option key={a.id} value={a.id}>{a.name}{a.mask ? ` ••${a.mask}` : ""}</option>)}
               </select>
@@ -407,7 +407,7 @@ export function MoneyDashboard({
           <Segmented label="Date range" size="md" className={`w-full sm:w-auto ${day ? "opacity-50" : ""}`} options={[{ value: "7d", label: "7 days" }, { value: "30d", label: "30 days" }, { value: "90d", label: "90 days" }, { value: "all", label: "All" }]} value={range} onChange={(next) => { setRange(next); setDay(null); setShown(PAGE); }} />
           <label className="block">
             <span className="sr-only">Sort by</span>
-            <select value={sort} onChange={(e) => { setSort(e.target.value as ActivitySort); setShown(PAGE); }} className="min-h-11 w-full rounded-xl bg-stone-50 px-3 text-sm font-medium text-stone-800 ring-1 ring-stone-300">
+            <select value={sort} onChange={(e) => { setSort(e.target.value as ActivitySort); setShown(PAGE); }} className="min-h-11 w-full rounded-xl bg-stone-50 px-3 text-sm font-medium text-stone-800 ring-1 ring-[var(--night-border)]">
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
               <option value="biggest">Biggest first</option>
@@ -463,7 +463,7 @@ export function MoneyDashboard({
                               {sort === "biggest" ? `${formatDate(t.date)} · ` : ""}{transfer ? "Transfer" : categoryLabel(t.category)} · {accountName.get(t.accountId) ?? "Account"}{unusualById.has(t.id) ? " · higher than usual" : ""}
                             </span>
                           </span>
-                          {t.pending && <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-amber-700 ring-1 ring-amber-500/60">Pending</span>}
+                          {t.pending && <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[var(--tone-caution)] ring-1 ring-[var(--tone-caution-line)]">Pending</span>}
                           <span className={`shrink-0 font-bold tabular-nums ${out ? "text-ink" : "text-[var(--color-gain)]"}`}>{out ? "−" : "+"}{money(Math.abs(t.amount))}</span>
                         </button>
                       </li>
@@ -473,7 +473,7 @@ export function MoneyDashboard({
               </section>
             ))}
             {filtered.length > shown && (
-              <button type="button" onClick={() => setShown((n) => n + PAGE)} className="mt-3 min-h-11 w-full rounded-xl text-sm font-bold text-brand-700 ring-1 ring-stone-200 hover:bg-brand-50">
+              <button type="button" onClick={() => setShown((n) => n + PAGE)} className="mt-3 min-h-11 w-full rounded-xl text-sm font-bold text-brand-700 ring-1 ring-[var(--night-border)] hover:bg-brand-50">
                 Show {Math.min(PAGE, filtered.length - shown)} more
               </button>
             )}
@@ -585,7 +585,7 @@ export function ConnectButton({ label, variant = "primary", kind = "bank", class
         <span className="inline-flex items-center gap-2"><Wallet className="h-4 w-4" aria-hidden="true" /> {busy || token ? "Opening…" : label}</span>
       </Button>}
       {intro && <PlaidIntro onContinue={() => { void start(); }} onCancel={() => setIntro(false)} />}
-      {error && <span className="mt-1 text-xs text-red-700" role="alert">{error}</span>}
+      {error && <span className="mt-1 text-xs text-[var(--tone-danger)]" role="alert">{error}</span>}
     </span>
   );
 }

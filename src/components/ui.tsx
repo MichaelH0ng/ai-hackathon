@@ -147,7 +147,7 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick:
 export function Progress({ value }: { value: number }) {
   return (
     <div className="h-2.5 overflow-hidden rounded-full bg-stone-200">
-      <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${Math.min(1, Math.max(0, value)) * 100}%` }} />
+      <div className="h-full rounded-full bg-[var(--tone-good)] transition-[width]" style={{ width: `${Math.min(1, Math.max(0, value)) * 100}%` }} />
     </div>
   );
 }
@@ -166,9 +166,9 @@ export function Stat({ label, value, sub, tone = "default" }: { label: string; v
 
 export function Notice({ tone = "info", children }: { tone?: "info" | "good" | "warn"; children: ReactNode }) {
   const styles = {
-    info: "bg-sky-50 text-sky-950 ring-sky-200",
-    good: "bg-emerald-50 text-emerald-950 ring-emerald-200",
-    warn: "bg-amber-50 text-amber-950 ring-amber-200",
+    info: "bg-[var(--tone-info-soft)] text-[var(--color-ink)] ring-[var(--tone-info-line)]",
+    good: "bg-[var(--tone-good-soft)] text-[var(--color-ink)] ring-[var(--tone-good-line)]",
+    warn: "bg-[var(--tone-caution-soft)] text-[var(--color-ink)] ring-[var(--tone-caution-line)]",
   }[tone];
   return <div className={`rounded-xl p-3 text-sm ring-1 ${styles}`}>{children}</div>;
 }

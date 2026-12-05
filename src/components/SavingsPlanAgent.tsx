@@ -61,7 +61,7 @@ export function SavingsPlanAgent({ item, price, hourlyWage, goals, budget, onCre
         <div>
           <p className="font-semibold text-ink">Want a plan to get there?</p>
           <p className="text-sm text-stone-600">Polaris looks at your recent spending and finds where the money could come from.</p>
-          {state.status === "error" && <p className="mt-1 text-sm font-semibold text-red-700" role="alert">{state.error}</p>}
+          {state.status === "error" && <p className="mt-1 text-sm font-semibold text-[var(--tone-danger)]" role="alert">{state.error}</p>}
         </div>
         <button className="wealth-primary savings-plan-button" onClick={build}>
           <Sparkles size={16} aria-hidden="true" /> {state.status === "error" ? "Try again" : "Build my savings plan"}

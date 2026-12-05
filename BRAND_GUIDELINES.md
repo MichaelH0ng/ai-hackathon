@@ -66,7 +66,26 @@ Avoid all-caps paragraphs, mixing in other typefaces, decorative display fonts, 
 - Use `44px` minimum interactive height. The header stays compact, translucent Midnight, and sticky.
 - Numbers lead: put balances, goal progress, and due dates before explanatory copy.
 
+## Status colors
+
+Use these tokens (defined in `src/system.css`, with light and dark values) for any good, warning, error, or info state. Never use Tailwind's `amber-*`, `emerald-*`, `red-*`, or `sky-*` classes directly: they ignore the theme and fail contrast on the night canvas.
+
+| Token | Meaning | Light | Dark |
+|---|---|---:|---:|
+| `--tone-good` | On track, saved, money in | `#0F7A70` | `#54E2C2` |
+| `--tone-caution` | Ahead of pace, delay, pending, needs a look | `#9E5728` | `#FFB47A` |
+| `--tone-danger` | Errors only | `#B42318` | `#FF8A80` |
+| `--tone-info` | Neutral notes | `#3E67B7` | `#74B9FF` |
+
+Each tone has a `-soft` background for notes and callouts, and most have a `-line` outline. Text inside a soft note stays the normal ink color; use the tone color for the key word or number. In Tailwind, write `text-[var(--tone-good)]`.
+
+**Caution is not a highlight.** Don't use amber or caution for a selected item, a hover, or decoration. Show selection with an outline in the ink color, or by fading what isn't selected.
+
 ## Graphics, charts, and imagery
+
+**One color per meaning, everywhere.** Spending is always blue (`--chart-spend`) and money in is always teal (`--chart-income`), whether it's a bar, a line, a calendar heatmap, or a progress bar. Comparison series (such as last month) use `--chart-muted`. These tokens are defined app-wide in `src/index.css`.
+
+
 
 Use abstract aurora light, soft constellations, orbit paths, and simple geometric stars. Keep the background deep and low contrast so charts and account balances remain the focus. Prefer line/area charts with Aurora blue as the main series, violet as the comparison series, mint for achieved progress, and amber only for risk/delay. For categorical breakdowns (such as assets by institution) use, in order: violet `#C294FF`, mint `#54E2C2`, blue `#74B9FF`, amber `#FFB47A`, pink `#FF8FC7`, slate `#9FB0C8`.
 
@@ -78,6 +97,10 @@ Do not use stock-money imagery, neon cyberpunk gradients, cluttered 3D renders, 
 
 Motion is slow and atmospheric: gentle drift, 200–500ms component transitions, no flashing or rapid loops. Respect `prefers-reduced-motion`. Meet WCAG AA contrast for all text and controls; never rely on color alone for a gain, loss, selected state, or chart series. Give every chart a text label and every icon button an accessible name.
 
+## Empty states
+
+When someone hasn't added any accounts, never show a dashboard full of $0s. A zero reads as "you're broke" when it really means "no data yet." Say what's missing, what the page can still do, and offer the same actions everywhere: **Connect a bank**, **Enter a balance**, or **Use sample accounts**. Use `FirstRunHome` on Home and `NoAccountsBanner` on other tabs.
+
 ## Final visual checklist
 
-Before shipping a new visual, confirm: it uses the night-sky palette above; the NorthStar mark is treated with space and restraint; one action is visually primary; financial numbers are easy to scan; Starlight/Moonlight text meets contrast requirements; text is specific and not advisory; and the result remains readable over the aurora background.
+Before shipping a new visual, confirm: it uses the night-sky palette above; status colors come from the `--tone-*` tokens; it has a sensible empty state; the NorthStar mark is treated with space and restraint; one action is visually primary; financial numbers are easy to scan; Starlight/Moonlight text meets contrast requirements; text is specific and not advisory; and the result remains readable over the aurora background.

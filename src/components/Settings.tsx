@@ -54,7 +54,7 @@ export function Settings({
               aria-checked={theme === value}
               onClick={() => onTheme(value)}
               className={`flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-bold ring-1 transition-colors duration-200 ${
-                theme === value ? "bg-brand-600 text-white ring-brand-600" : "bg-stone-100 text-stone-800 ring-stone-300 hover:bg-stone-200"
+                theme === value ? "bg-brand-600 text-white ring-brand-600" : "bg-stone-100 text-stone-800 ring-[var(--night-border)] hover:bg-stone-200"
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" /> {label}
@@ -71,7 +71,7 @@ export function Settings({
           <Button variant="secondary" onClick={onDemo}>
             Load demo
           </Button>
-          <Button variant="ghost" className="text-red-700" onClick={onReset}>
+          <Button variant="ghost" className="text-[var(--tone-danger)]" onClick={onReset}>
             Start over
           </Button>
         </div>
@@ -107,7 +107,7 @@ function DataHistory({ snapshots }: { snapshots: NetWorthSnapshot[] }) {
     {latest ? <>
       <p className="mt-4 text-sm text-stone-600">Recording since <strong className="text-stone-900">{formatDate(sorted[0].date)}</strong> · latest snapshot <strong className="text-stone-900">{formatDate(latest)}</strong></p>
       <div className="mt-3 grid grid-cols-2 gap-2" aria-label="Recorded daily coverage by chart range">
-        {ranges.map((range) => <div key={range.label} className="rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200">
+        {ranges.map((range) => <div key={range.label} className="rounded-xl bg-stone-50 p-3 ring-1 ring-[var(--night-border)]">
           <div className="flex items-baseline justify-between gap-2"><span className="text-xs font-semibold text-stone-600">{range.label}</span><strong className="shrink-0 text-xs tabular-nums text-stone-900">{range.recorded}/{range.expected}</strong></div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-200"><div className="h-full rounded-full bg-brand-500 transition-[width] duration-300" style={{ width: `${range.pct}%` }} /></div>
         </div>)}

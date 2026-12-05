@@ -38,7 +38,7 @@ export function Home({
 
       <div className="grid gap-3 sm:grid-cols-2">
         {goals.map((g) => (
-          <button key={g.id} onClick={() => onOpen(g.id)} className="rounded-2xl bg-white p-4 text-left shadow-sm ring-1 ring-stone-200 hover:ring-brand-500">
+          <button key={g.id} onClick={() => onOpen(g.id)} className="rounded-2xl bg-white p-4 text-left shadow-sm ring-1 ring-[var(--night-border)] hover:ring-brand-500">
             <MoneySummary goal={g} />
             <p className="mt-3 text-sm font-semibold text-brand-700">Open →</p>
           </button>
@@ -62,7 +62,7 @@ function MoneySummary({ goal }: { goal: MoneyGoal }) {
       <p className="text-lg font-bold text-stone-900">{goal.name}</p>
       <div className="mt-2"><Progress value={goal.saved / goal.target} /></div>
       <p className="mt-1 text-sm text-stone-700">{formatMoney(goal.saved)} of {formatMoney(goal.target)}</p>
-      <p className={`text-sm ${late ? "text-amber-800" : "text-stone-600"}`}>
+      <p className={`text-sm ${late ? "text-[var(--tone-caution)]" : "text-stone-600"}`}>
         {weeks === 0 ? "Funded 🎉" : `${formatWeeks(weeks)} to go${finish ? ` · ~${formatDate(finish)}` : ""}`}
         {late && " (behind your date)"}
       </p>
@@ -88,13 +88,13 @@ function Insights({ history }: { history: Decision[] }) {
     <Card>
       <p className="font-semibold text-stone-900">Your choices</p>
       <div className="mt-2 grid grid-cols-2 gap-2 text-center text-sm">
-        <div className="rounded-xl bg-emerald-50 p-2">
-          <p className="text-xl font-bold text-emerald-800">{Math.round(sooner)} days</p>
-          <p className="text-xs text-emerald-900">gained toward goals</p>
+        <div className="rounded-xl bg-[var(--tone-good-soft)] p-2">
+          <p className="text-xl font-bold text-[var(--tone-good)]">{Math.round(sooner)} days</p>
+          <p className="text-xs text-[var(--tone-good)]">gained toward goals</p>
         </div>
-        <div className="rounded-xl bg-amber-50 p-2">
-          <p className="text-xl font-bold text-amber-800">{Math.round(later)} days</p>
-          <p className="text-xs text-amber-900">spent on things you chose</p>
+        <div className="rounded-xl bg-[var(--tone-caution-soft)] p-2">
+          <p className="text-xl font-bold text-[var(--tone-caution)]">{Math.round(later)} days</p>
+          <p className="text-xs text-[var(--tone-caution)]">spent on things you chose</p>
         </div>
       </div>
       {kept > 0 && (
@@ -106,7 +106,7 @@ function Insights({ history }: { history: Decision[] }) {
         {history.slice(-6).reverse().map((d) => (
           <li key={d.id} className="flex justify-between gap-2">
             <span className="text-stone-700">{d.label}</span>
-            <span className={`shrink-0 font-medium ${(d.effectDays ?? 0) >= 0 ? "text-emerald-800" : "text-amber-800"}`}>
+            <span className={`shrink-0 font-medium ${(d.effectDays ?? 0) >= 0 ? "text-[var(--tone-good)]" : "text-[var(--tone-caution)]"}`}>
               {d.effectDays != null && d.effectDays !== 0
                 ? `${d.effectDays > 0 ? "−" : "+"}${Math.abs(Math.round(d.effectDays))}d`
                 : "on track"}

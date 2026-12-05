@@ -61,7 +61,7 @@ export function DebtPanel({ debts, reconnect, onReconnected }: { debts: DebtAcco
                   {d.apr != null ? ` · ${d.apr.toFixed(2)}% APR` : ""}
                 </span>
                 {d.isOverdue && (
-                  <span className="mt-1 flex items-center gap-1 text-xs font-bold text-amber-700">
+                  <span className="mt-1 flex items-center gap-1 text-xs font-bold text-[var(--tone-caution)]">
                     <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> Your bank marks this as overdue
                   </span>
                 )}

@@ -74,7 +74,7 @@ export function MoneyGoalView({
           <p className="mt-1 text-sm text-stone-500">This goal no longer holds any of your cash.</p>
           <Button variant="secondary" className="mt-4 w-full" onClick={onRestore}>Move back to my goals</Button>
         </Card>
-        <Button variant="ghost" className="w-full text-red-700" onClick={onDelete}>Delete this goal</Button>
+        <Button variant="ghost" className="w-full text-[var(--tone-danger)]" onClick={onDelete}>Delete this goal</Button>
       </div>
     );
   }
@@ -224,7 +224,7 @@ export function MoneyGoalView({
 
       {!done && <MoneyWhatIf key={`${goal.id}-${version}`} goal={goal} onApply={apply} />}
 
-      <Button variant="ghost" className="w-full text-red-700" onClick={onDelete}>
+      <Button variant="ghost" className="w-full text-[var(--tone-danger)]" onClick={onDelete}>
         Delete this goal
       </Button>
     </div>

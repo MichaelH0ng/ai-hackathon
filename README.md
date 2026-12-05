@@ -19,7 +19,7 @@ npm install
 npm run dev              # app on http://localhost:5173 (+ API on :8787)
 ```
 
-On the home page, tap **Try it with sample data** to load the $1,199 new phone and spring break examples.
+With no accounts added, Home shows a three-step setup (add your money, set a goal, check a purchase), and every other tab says what it needs. Tap **Just exploring? Use sample accounts** for labeled sample balances, or **Settings → Load demo** for the $1,199 new phone and spring break goals.
 
 Optional:
 - **Photo reading**: `cp .env.example .env`, add an Anthropic API key, then restart. Typed prices work without a key.
@@ -30,7 +30,7 @@ Optional:
 # Creates the 30-second demo for our North Star Pitch
 ## 30-second demo
 
-1. **Home**: tap **Try it with sample data**. In "How much can you save this week?", turn the dial from $15 to $30. The $1,199 new phone goal moves closer as you increase weekly savings. Tap **Save $30/week to my plan**.
+1. **Home**: open **Settings → Load demo**. In "How much can you save this week?", turn the dial from $15 to $30. The $1,199 new phone goal moves closer as you increase weekly savings. Tap **Save $30/week to my plan**.
 2. **Check a price**: take a photo of a price tag, or type AirPods for $129.
    - It shows 7h 10m of work, the new phone arriving 60 days later and the trip 36 days later.
    - Tap **Skip it and keep $129**.
@@ -50,8 +50,9 @@ Optional:
 | `src/lib/money.ts` | Net worth, cash flow, top categories, upcoming bills, transfer detection (ported from money-dashboard) |
 | `src/components/WealthDashboard.tsx` | Accounts, goal progress, budget, opportunity cost, and retirement planning |
 | `src/components/NorthStar.tsx` | Solar-system progress visualization tied to savings-goal milestones |
-| `src/components/MoneyAssistant.tsx` | On-device answers to common questions using dashboard data |
-| `src/lib/moneyAssistant.ts` | Dashboard-aware assistant responses; no external model request |
+| `src/components/MoneyAssistant.tsx` | Polaris chat. Sends your question and a dashboard summary to `/api/financial-chat`, which calls Claude |
+| `src/lib/moneyAssistant.ts` | Built-in template answers, used as a fallback when the AI answer is unavailable or doesn't match the computed facts |
+| `src/components/FirstRunHome.tsx` | Home setup steps and the "no accounts yet" banner used on the other tabs |
 | `src/components/MoneyDashboard.tsx` | Connected bank activity and spending details |
 | `server/plaid.ts` | `/api/plaid/*`: link token, exchange, sandbox test bank, dashboard data, disconnect |
 | `server/index.ts` | `/api/scan`: image → item, price and a cheaper option, via Claude |
@@ -60,6 +61,15 @@ Optional:
 - Weeks to goal = (goal − saved) ÷ weekly savings.
 - Delay = cost ÷ weekly savings × 7. This assumes the cost comes from savings.
 - Suggested study hours grow with the gap between readiness (confidence or latest quiz) and the target grade. It's a rough estimate, not a grade prediction.
+
+## Privacy and data
+
+- **Saved in your browser (localStorage):** your profile, goals, history, manual account balances, and plan numbers. Nothing here leaves your device unless a feature below sends it.
+- **Saved on the server (`server/data/`, git-ignored):** Plaid connections, including access tokens, plus synced transactions. Access tokens never reach the browser.
+- **Sent to Claude (Anthropic) through the server:** Polaris questions with a summary of your dashboard data (balances, transactions, goals), photos for price scanning, and the data behind safe-to-spend explanations and savings plans. The API key stays on the server.
+- **Hide amounts** (`src/lib/privacy.ts`) only masks numbers on screen. It does not change what is sent to Claude.
+
+This is a single-user local app. It is not ready to host for other people until it has user accounts and per-user encrypted token storage (see `PRODUCT_READINESS_AUDIT.md`).
 
 ## Linked portfolios
 

@@ -22,6 +22,19 @@
   --ns-line: #c5d1e2;
   --ns-label: #33465f;
   --ns-surface-inset: #f1f5fb;
+  /* Status tones, from the brand palette. Text values meet WCAG AA on cards; -soft is a tinted
+     background for notes; -line is a subtle outline. Use these instead of Tailwind's amber/emerald/red. */
+  --tone-good: #0f7a70;
+  --tone-good-soft: #e7f5f2;
+  --tone-good-line: rgb(19 143 131 / 30%);
+  --tone-caution: #9e5728;
+  --tone-caution-soft: #fbf0e7;
+  --tone-caution-line: rgb(189 111 58 / 35%);
+  --tone-danger: #b42318;
+  --tone-danger-soft: #fdeceb;
+  --tone-info: #3e67b7;
+  --tone-info-soft: #eef3fb;
+  --tone-info-line: rgb(62 103 183 / 30%);
 }
 :root[data-theme="dark"] {
   --ns-focus: #94c9ff;
@@ -32,6 +45,17 @@
   --ns-line: rgb(160 198 244 / 26%);
   --ns-label: #d6e2f0;
   --ns-surface-inset: rgb(148 192 243 / 9%);
+  --tone-good: #54e2c2;
+  --tone-good-soft: rgb(84 226 194 / 11%);
+  --tone-good-line: rgb(84 226 194 / 30%);
+  --tone-caution: #ffb47a;
+  --tone-caution-soft: rgb(255 180 122 / 11%);
+  --tone-caution-line: rgb(255 180 122 / 35%);
+  --tone-danger: #ff8a80;
+  --tone-danger-soft: rgb(255 138 128 / 11%);
+  --tone-info: #74b9ff;
+  --tone-info-soft: rgb(116 185 255 / 11%);
+  --tone-info-line: rgb(116 185 255 / 30%);
 }
 
 /* ---------- Buttons ---------- */
@@ -341,12 +365,15 @@
 }
 
 /* Expanded tools share their disclosure's surface instead of nesting another card. */
-:root[data-theme] .goals-page .goals-tool-body > :is(.wealth-card, .northstar-summary, .savings-planner-panel, .clay) {
+:root[data-theme] .goals-page .goals-tool-body > :is(.wealth-card, .northstar-summary, .clay),
+:root[data-theme="dark"] .goals-page .goals-tool-body > .savings-planner-panel {
   border: 0;
   background: transparent;
   box-shadow: none;
   border-radius: 0;
 }
+/* The weekly planner is white text on a dark panel. In light mode it keeps its dark
+   background inside the light disclosure; going transparent left white text on white. */
 
 /* One divider below the launcher; mouse clicks need no extra focus outline.
    Keyboard navigation retains the existing visible focus indicator. */
