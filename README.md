@@ -52,6 +52,7 @@ Optional:
 | `src/components/NorthStar.tsx` | Solar-system progress visualization tied to savings-goal milestones |
 | `src/components/MoneyAssistant.tsx` | Polaris chat. Sends your question and a dashboard summary to `/api/financial-chat`, which calls Claude |
 | `src/lib/moneyAssistant.ts` | Built-in template answers, used as a fallback when the AI answer is unavailable or doesn't match the computed facts |
+| `src/lib/localData.ts` | Export and delete everything NorthStar keeps in browser storage |
 | `src/components/FirstRunHome.tsx` | Home setup steps and the "no accounts yet" banner used on the other tabs |
 | `src/components/MoneyDashboard.tsx` | Connected bank activity and spending details |
 | `server/plaid.ts` | `/api/plaid/*`: link token, exchange, sandbox test bank, dashboard data, disconnect |
@@ -68,6 +69,7 @@ Optional:
 - **Saved on the server (`server/data/`, git-ignored):** Plaid connections, including access tokens, plus synced transactions. Access tokens never reach the browser.
 - **Sent to Claude (Anthropic) through the server:** Polaris questions with a summary of your dashboard data (balances, transactions, goals), photos for price scanning, and the data behind safe-to-spend explanations and savings plans. The API key stays on the server.
 - **Hide amounts** (`src/lib/privacy.ts`) only masks numbers on screen. It does not change what is sent to Claude.
+- **In the app:** Settings → **Your data** has **Export my data** (a JSON file of everything in this browser) and **Delete my data**, plus a link to a plain-language privacy page (`src/components/PrivacyPage.tsx`). Keep that page in step with the code whenever a feature starts saving or sending something new.
 
 This is a single-user local app. It is not ready to host for other people until it has user accounts and per-user encrypted token storage (see `PRODUCT_READINESS_AUDIT.md`).
 

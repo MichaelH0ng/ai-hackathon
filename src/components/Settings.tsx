@@ -1,4 +1,6 @@
-import { CalendarDays, Moon, Sun } from "lucide-react";
+import { useState } from "react";
+import { CalendarDays, Download, Moon, ShieldCheck, Sun, Trash2 } from "lucide-react";
+import { deleteLocalData, downloadLocalData } from "../lib/localData";
 import { addDays, daysBetween, formatDate } from "../lib/dates";
 import type { NetWorthSnapshot } from "../lib/money";
 import type { Theme } from "../lib/theme";
@@ -14,6 +16,7 @@ export function Settings({
   onDemo,
   onReset,
   onBack,
+  onPrivacy,
   snapshots = [],
 }: {
   profile: Profile;
@@ -23,6 +26,7 @@ export function Settings({
   onDemo: () => void;
   onReset: () => void;
   onBack: () => void;
+  onPrivacy: () => void;
   snapshots?: NetWorthSnapshot[];
 }) {
   return (
@@ -62,6 +66,7 @@ export function Settings({
           ))}
         </div>
       </Card>
+      <YourData onPrivacy={onPrivacy} />
       <DataHistory snapshots={snapshots} />
       <PolarisVoiceSettings />
       <Card>
@@ -114,5 +119,35 @@ function DataHistory({ snapshots }: { snapshots: NetWorthSnapshot[] }) {
       </div>
       <p className="mt-3 text-xs leading-relaxed text-stone-500">A complete range has one snapshot for every calendar day. Before then, the graph can still show estimated transaction history; it is not a statement.</p>
     </> : <p className="mt-3 text-sm text-stone-600">Your first snapshot appears after NorthStar successfully loads all connected accounts.</p>}
+  </Card>;
+}
+
+/** Export or erase everything NorthStar saved in this browser. Delete asks first. */
+function YourData({ onPrivacy }: { onPrivacy: () => void }) {
+  const [confirming, setConfirming] = useState(false);
+  const [exported, setExported] = useState(false);
+  return <Card>
+    <div className="flex items-start gap-3">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><ShieldCheck size={19} aria-hidden="true" /></span>
+      <div>
+        <h3 className="font-bold text-stone-900">Your data</h3>
+        <p className="mt-1 text-sm leading-relaxed text-stone-600">Your goals, plan, manual accounts, and Polaris chat are saved in this browser. <button type="button" className="privacy-link" onClick={onPrivacy}>How NorthStar handles your data</button></p>
+      </div>
+    </div>
+    {!confirming ? <div className="mt-4 grid grid-cols-2 gap-2">
+      <Button variant="secondary" onClick={() => { downloadLocalData(); setExported(true); }}>
+        <span className="inline-flex items-center gap-2"><Download className="h-4 w-4" aria-hidden="true" /> Export my data</span>
+      </Button>
+      <Button variant="ghost" className="text-[var(--tone-danger)]" onClick={() => setConfirming(true)}>
+        <span className="inline-flex items-center gap-2"><Trash2 className="h-4 w-4" aria-hidden="true" /> Delete my data</span>
+      </Button>
+    </div> : <div className="mt-4 rounded-xl bg-[var(--tone-danger-soft)] p-3 text-sm text-[var(--color-ink)]" role="group" aria-labelledby="delete-data-title">
+      <p id="delete-data-title" className="font-bold">Delete everything NorthStar saved in this browser?</p>
+      <p className="mt-1 leading-relaxed">Your profile, goals, plan, manual accounts, Polaris chat, and preferences will be erased. This can't be undone{exported ? "." : ", so export first if you want a copy."} Connected banks stay connected; disconnect them in Accounts → Edit accounts.</p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Button variant="secondary" onClick={() => setConfirming(false)}>Keep my data</Button>
+        <Button variant="ghost" className="text-[var(--tone-danger)] ring-1 ring-[var(--tone-danger)]" onClick={() => { deleteLocalData(); window.location.assign(window.location.pathname); }}>Delete it</Button>
+      </div>
+    </div>}
   </Card>;
 }

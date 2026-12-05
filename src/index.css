@@ -1349,3 +1349,8 @@ html, body { overscroll-behavior-y: none; }
 .no-accounts { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 22px 24px; }
 .no-accounts h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-ink); }
 .wealth-plan-grid > .no-accounts { grid-column: 1 / -1; }
+
+/* Privacy page and the Settings link to it. */
+.privacy-link { color: var(--aurora-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.privacy-link:hover { text-decoration-thickness: 2px; }
+.privacy-list { list-style: disc; padding-left: 1.25rem; display: grid; gap: 4px; }

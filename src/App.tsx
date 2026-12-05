@@ -6,6 +6,7 @@ import type { LogDecision } from "./components/MoneyWhatIf";
 import { PriceCheck } from "./components/PriceCheck";
 import { Profile } from "./components/Profile";
 import { Settings } from "./components/Settings";
+import { PrivacyPage } from "./components/PrivacyPage";
 import { TopNav, type NavPage } from "./components/TopNav";
 import { useMoneyHidden } from "./lib/privacy";
 import SoftAurora from "./components/SoftAurora";
@@ -38,6 +39,7 @@ type Screen =
   | { name: "new-money" }
   | { name: "goal"; id: string }
   | { name: "settings" }
+  | { name: "privacy" }
   | { name: "profile" }
   | { name: "money" }; // bank dashboard (Plaid)
 
@@ -242,9 +244,13 @@ export default function App() {
             goHome();
           }}
           onBack={goGoals}
+          onPrivacy={() => setScreen({ name: "privacy" })}
           snapshots={bank.data?.netWorthSnapshots}
         />
       );
+      break;
+    case "privacy":
+      body = <PrivacyPage onBack={() => setScreen({ name: "settings" })} onSettings={() => setScreen({ name: "settings" })} />;
       break;
     default:
       body = null;
@@ -275,7 +281,7 @@ export default function App() {
         lightMode={theme === "light"}
         className="soft-aurora-background"
       />
-      <TopNav profile={state.profile} onNavigate={navigate} active={screen.name === "profile" ? "Profile" : screen.name === "goal" || screen.name === "new-money" ? "Goals" : screen.name === "settings" ? null : dashboardTab} />
+      <TopNav profile={state.profile} onNavigate={navigate} active={screen.name === "profile" ? "Profile" : screen.name === "goal" || screen.name === "new-money" ? "Goals" : screen.name === "settings" || screen.name === "privacy" ? null : dashboardTab} />
       {isLanding ? body : <main id="main" className="mx-auto max-w-md px-4 pb-16 pt-6 sm:max-w-2xl">{body}</main>}
       <PlaidOAuthResume onConnected={() => { void bank.reload(); }} />
       <Toast />

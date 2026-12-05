@@ -129,7 +129,7 @@ These are intentionally not implemented automatically because they require a pro
 
 1. **Per-user authentication and durable encrypted token storage — blocking.** The current server file store is suitable for local development and a demo, not a multi-user deployment. In particular, a serverless temporary filesystem is not durable, and there is no user identity boundary around stored Plaid items. Use an authenticated backend, per-user encrypted token storage, key management, access logging, and deletion.
 2. **Plaid production readiness — blocking.** Configure production webhooks, Link redirect/allowed origins, consent/relink handling, and institution error recovery. Sandbox data is not proof of production behavior.
-3. **Privacy policy and data controls — blocking.** Explain Plaid access, AI processing, retention, deletion, and support contact. Add export/delete controls before collecting student financial data.
+3. **Privacy policy and data controls — blocking.** Explain Plaid access, AI processing, retention, deletion, and support contact. Add export/delete controls before collecting student financial data. *Progress:* an in-app privacy page now explains local storage, Plaid, the server store, and what is sent to Claude, and Settings has export and delete for browser data. Still needed: a reviewed policy with retention and a support contact, and server-side deletion once user accounts exist.
 4. **Financial disclosures — blocking for recommendations.** Keep the tool educational; have counsel review consumer, privacy, and notification requirements before any broad launch.
 
 ## Prioritized roadmap
